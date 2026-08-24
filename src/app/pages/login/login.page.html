@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ mode() === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+<div class="ticket-edge"></div>
+
+<ion-content class="ion-padding">
+  <div class="login-intro">
+    <h1 class="font-mono">MIS TAREAS</h1>
+    <p>Abre tu rodillo de hoy — organiza tus pendientes, cada usuario con su propia lista.</p>
+  </div>
+
+  <ion-segment [value]="mode()" (ionChange)="setMode($event)">
+    <ion-segment-button value="login">
+      <ion-label>Entrar</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="register">
+      <ion-label>Registrarme</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <form (ngSubmit)="submit()" class="login-form">
+    <ion-item>
+      <ion-label position="stacked">Usuario</ion-label>
+      <ion-input
+        type="text"
+        autocapitalize="off"
+        [ngModel]="username()"
+        (ngModelChange)="username.set($event)"
+        name="username"
+        placeholder="Ej: javier"
+        required
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Contraseña</ion-label>
+      <ion-input
+        type="password"
+        [ngModel]="password()"
+        (ngModelChange)="password.set($event)"
+        name="password"
+        placeholder="Mínimo 4 caracteres"
+        required
+      ></ion-input>
+    </ion-item>
+
+    @if (errorMessage()) {
+      <ion-text color="danger">
+        <p class="error-message">{{ errorMessage() }}</p>
+      </ion-text>
+    }
+
+    <ion-button expand="block" type="submit" [disabled]="isSubmitting()" class="ion-margin-top">
+      {{ mode() === 'login' ? 'Entrar' : 'Crear cuenta' }}
+    </ion-button>
+  </form>
+</ion-content>

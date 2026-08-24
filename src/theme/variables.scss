@@ -1,0 +1,61 @@
+// Tema "ticket de caja" — ver /design.md para la justificación de cada valor.
+// Paleta con nombre (design.md §3.1):
+//   papel #F1EFE9 · tinta #201D1A · riel #8B8478
+//   sello-rosa #C24868 · sello-verde #1F6F5C · sello-ambar #B5762A
+
+:root {
+  // ---- tokens propios de la app (usados directo en los .page.scss) ----
+  --app-paper: #F1EFE9;
+  --app-ink: #201D1A;
+  --app-rail: #8B8478;
+  --app-rail-line: #C3BFB6; // riel aclarado, para hairlines/perforados
+  --app-stamp-rose: #C24868;
+  --app-stamp-green: #1F6F5C;
+  --app-stamp-amber: #B5762A;
+
+  --app-font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --app-font-mono: 'Space Mono', 'Courier New', monospace;
+
+  // ---- variables de theming de Ionic ----
+  --ion-font-family: var(--app-font-body);
+
+  --ion-background-color: var(--app-paper);
+  --ion-background-color-rgb: 241, 239, 233;
+  --ion-text-color: var(--app-ink);
+  --ion-text-color-rgb: 32, 29, 26;
+
+  --ion-toolbar-background: var(--app-ink);
+  --ion-toolbar-color: var(--app-paper);
+  --ion-toolbar-border-color: var(--app-ink);
+
+  --ion-item-background: var(--app-paper);
+  --ion-border-color: var(--app-rail-line);
+
+  --ion-color-primary: #1F6F5C;
+  --ion-color-primary-rgb: 31, 111, 92;
+  --ion-color-primary-contrast: #F1EFE9;
+  --ion-color-primary-contrast-rgb: 241, 239, 233;
+  --ion-color-primary-shade: #1b6251;
+  --ion-color-primary-tint: #357d6c;
+
+  --ion-color-secondary: #C24868;
+  --ion-color-secondary-rgb: 194, 72, 104;
+  --ion-color-secondary-contrast: #F1EFE9;
+  --ion-color-secondary-contrast-rgb: 241, 239, 233;
+  --ion-color-secondary-shade: #ab3f5c;
+  --ion-color-secondary-tint: #c85a77;
+
+  --ion-color-danger: #B5762A;
+  --ion-color-danger-rgb: 181, 118, 42;
+  --ion-color-danger-contrast: #201D1A;
+  --ion-color-danger-contrast-rgb: 32, 29, 26;
+  --ion-color-danger-shade: #9f6825;
+  --ion-color-danger-tint: #bc843f;
+
+  --ion-color-medium: #8B8478;
+  --ion-color-medium-rgb: 139, 132, 120;
+  --ion-color-medium-contrast: #201D1A;
+  --ion-color-medium-contrast-rgb: 32, 29, 26;
+  --ion-color-medium-shade: #7a746a;
+  --ion-color-medium-tint: #979086;
+}

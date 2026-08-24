@@ -1,0 +1,99 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+/* Desactivado: el tema "ticket de caja" (ver design.md) es una identidad
+   visual única, no pensada para alternar con el dark palette por defecto de Ionic. */
+
+/**
+ * Sistema de diseño "ticket de caja" — ver /design.md
+ * Reglas compartidas entre login y home: el borde en zigzag de la ranura de
+ * impresión, la animación de "imprimir" un ticket nuevo y el sello de
+ * "completado". Viven acá (no en cada .page.scss) para no duplicar los
+ * keyframes y para no chocar contra el presupuesto de 4kb por componente.
+ */
+
+body {
+  font-family: var(--app-font-body);
+}
+
+.font-mono {
+  font-family: var(--app-font-mono);
+}
+
+// Borde en zigzag bajo el ion-toolbar oscuro: la "ranura" de la impresora
+// térmica de la que sale el contenido en papel. Es un <div> plano, hermano
+// de ion-header en el DOM de luz de cada página (no vive dentro del shadow
+// DOM de ningún componente de Ionic).
+.ticket-edge {
+  height: 10px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, var(--app-ink) 50%),
+    linear-gradient(45deg, transparent 50%, var(--app-ink) 50%);
+  background-size: 16px 20px;
+  background-position: 0 0, 8px 0;
+  background-repeat: repeat-x;
+}
+
+@keyframes ticket-print {
+  from {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    transform: scale(1.4) rotate(-14deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

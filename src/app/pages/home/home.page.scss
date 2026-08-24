@@ -1,0 +1,210 @@
+.station-badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--app-paper);
+  opacity: 0.7;
+  margin-right: 12px;
+  align-self: center;
+}
+
+.welcome-banner {
+  margin-bottom: 20px;
+
+  h1 {
+    margin-bottom: 4px;
+    font-size: 1.3rem;
+  }
+
+  p {
+    color: var(--app-rail);
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.todo-form {
+  margin-bottom: 24px;
+  border-bottom: 2px dashed var(--app-rail-line);
+  padding-bottom: 16px;
+
+  ion-item {
+    --background: transparent;
+    --border-color: var(--app-rail-line);
+    --padding-start: 0;
+
+    ion-label {
+      font-family: var(--app-font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--app-rail);
+    }
+  }
+}
+
+.attach-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+
+  ion-button {
+    --border-radius: 4px;
+    --border-width: 1.5px;
+    --border-color: var(--app-rail);
+    --color: var(--app-ink);
+    font-family: var(--app-font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+}
+
+.attach-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+
+  &__photo {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border: 1.5px solid var(--app-ink);
+    border-radius: 2px;
+  }
+
+  &__location {
+    font-size: 0.75rem;
+    color: var(--app-ink);
+    margin: 0;
+  }
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+
+  ion-button[type='submit'] {
+    --border-radius: 4px;
+    --box-shadow: none;
+    font-family: var(--app-font-mono);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+}
+
+.error-message {
+  margin: 8px 4px 0;
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--app-rail);
+  margin-top: 40px;
+
+  &__rail {
+    width: 64px;
+    height: 4px;
+    margin: 0 auto 16px;
+    border-top: 3px dashed var(--app-rail-line);
+  }
+}
+
+// ---- lista de tickets ----
+.ticket-list {
+  --stagger: 40ms;
+}
+
+.ticket {
+  position: relative;
+  animation: ticket-print 0.26s ease-out both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+  transition: opacity 0.16s ease, max-height 0.16s ease, margin 0.16s ease;
+  max-height: 640px;
+  overflow: hidden;
+
+  &--void {
+    opacity: 0;
+    max-height: 0;
+  }
+
+  &--editing ion-item {
+    --background: color-mix(in srgb, var(--app-stamp-rose) 8%, var(--app-paper));
+  }
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 20px;
+  }
+}
+
+.ticket + .ticket {
+  border-top: 2px dashed var(--app-rail-line);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--app-paper);
+    border: 1.5px solid var(--app-rail);
+    z-index: 1;
+  }
+}
+
+.ticket__stamp {
+  display: inline-block;
+  border: 2px solid var(--app-stamp-green);
+  color: var(--app-stamp-green);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1px 6px;
+  border-radius: 2px;
+  transform: rotate(-8deg);
+  margin-left: 8px;
+  vertical-align: middle;
+  animation: stamp-in 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.ticket__meta {
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
+  color: var(--app-rail);
+  margin: 2px 0 0;
+}
+
+.ticket__location {
+  color: var(--app-stamp-rose);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.ticket__start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticket__photo {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border: 1.5px solid var(--app-ink);
+  border-radius: 2px;
+}
+
+ion-label.completed h2 {
+  text-decoration: line-through;
+  color: var(--app-rail);
+}

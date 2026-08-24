@@ -1,0 +1,156 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="font-mono">MIS TAREAS</ion-title>
+    <ion-buttons slot="end">
+      @if (currentUser(); as user) {
+        <span class="station-badge font-mono">N.º caja: {{ stationBadge() }}</span>
+      }
+      <ion-button (click)="logout()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<div class="ticket-edge"></div>
+
+<ion-content class="ion-padding">
+  @if (currentUser(); as user) {
+    <div class="welcome-banner">
+      <h1>Hola, {{ user.username }} 👋</h1>
+      <p class="font-mono">{{ pendingCount() }} pendientes · {{ doneCount() }} hechas</p>
+    </div>
+  }
+
+  <form (ngSubmit)="submit()" class="todo-form">
+    <ion-item>
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input
+        type="text"
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)"
+        name="title"
+        placeholder="¿Qué necesitas hacer?"
+        required
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción (opcional)</ion-label>
+      <ion-textarea
+        [ngModel]="description()"
+        (ngModelChange)="description.set($event)"
+        name="description"
+        placeholder="Detalles adicionales"
+        autoGrow="true"
+      ></ion-textarea>
+    </ion-item>
+
+    <div class="attach-actions">
+      <ion-button
+        fill="outline"
+        type="button"
+        size="small"
+        [disabled]="isCapturingPhoto()"
+        (click)="takePhoto()"
+      >
+        {{ isCapturingPhoto() ? 'Abriendo cámara…' : (photoDataUrl() ? 'Cambiar foto' : 'Tomar foto') }}
+      </ion-button>
+      <ion-button
+        fill="outline"
+        type="button"
+        size="small"
+        [disabled]="isCapturingLocation()"
+        (click)="useLocation()"
+      >
+        {{ isCapturingLocation() ? 'Ubicando…' : (location() ? 'Actualizar ubicación' : 'Usar mi ubicación') }}
+      </ion-button>
+    </div>
+
+    @if (photoDataUrl(); as photo) {
+      <div class="attach-preview">
+        <img [src]="photo" alt="Foto de referencia de la tarea" class="attach-preview__photo" />
+        <ion-button fill="clear" size="small" type="button" (click)="removePhoto()">Quitar foto</ion-button>
+      </div>
+    }
+
+    @if (location(); as loc) {
+      <div class="attach-preview">
+        <p class="font-mono attach-preview__location">📍 {{ loc.latitude.toFixed(4) }}, {{ loc.longitude.toFixed(4) }}</p>
+        <ion-button fill="clear" size="small" type="button" (click)="removeLocation()">Quitar ubicación</ion-button>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <ion-text color="danger">
+        <p class="error-message">{{ errorMessage() }}</p>
+      </ion-text>
+    }
+
+    <div class="form-actions">
+      <ion-button type="submit" [disabled]="isSubmitting()">
+        {{ editingId() ? 'Guardar cambios' : 'Agregar tarea' }}
+      </ion-button>
+      @if (editingId()) {
+        <ion-button fill="clear" type="button" (click)="cancelEdit()">Cancelar</ion-button>
+      }
+    </div>
+  </form>
+
+  @if (todos().length === 0) {
+    <div class="empty-state">
+      <div class="empty-state__rail"></div>
+      <p>Tu rodillo está vacío. Escribe tu primera tarea arriba.</p>
+    </div>
+  } @else {
+    <div class="ticket-list">
+      @for (todo of todos(); track todo.id; let i = $index) {
+        <div
+          class="ticket"
+          [class.ticket--editing]="editingId() === todo.id"
+          [class.ticket--void]="deletingId() === todo.id"
+          [style.--i]="i < 6 ? i : 0"
+        >
+          <ion-item-sliding>
+            <ion-item lines="none">
+              <div slot="start" class="ticket__start">
+                @if (todo.photoDataUrl) {
+                  <img [src]="todo.photoDataUrl" alt="" class="ticket__photo" />
+                }
+                <ion-checkbox
+                  [checked]="todo.completed"
+                  (ionChange)="toggleTodo(todo)"
+                  [attr.aria-label]="'Marcar ' + todo.title + ' como completada'"
+                ></ion-checkbox>
+              </div>
+              <ion-label [class.completed]="todo.completed">
+                <h2>
+                  {{ todo.title }}
+                  @if (todo.completed) {
+                    <span class="ticket__stamp font-mono">HECHO</span>
+                  }
+                </h2>
+                @if (todo.description) {
+                  <p>{{ todo.description }}</p>
+                }
+                <p class="ticket__meta font-mono">
+                  {{ ticketMeta(todo, i) }}
+                  @if (todo.location; as loc) {
+                    · <a
+                      [href]="'https://www.google.com/maps?q=' + loc.latitude + ',' + loc.longitude"
+                      target="_blank"
+                      rel="noopener"
+                      class="ticket__location"
+                      (click)="$event.stopPropagation()"
+                    >📍 ver ubicación</a>
+                  }
+                </p>
+              </ion-label>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="medium" (click)="startEdit(todo)">Editar</ion-item-option>
+              <ion-item-option color="danger" (click)="confirmDelete(todo)">Eliminar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </div>
+      }
+    </div>
+  }
+</ion-content>

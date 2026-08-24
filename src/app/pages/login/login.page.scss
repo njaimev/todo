@@ -1,0 +1,69 @@
+.login-intro {
+  text-align: center;
+  margin-bottom: 24px;
+
+  h1 {
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  p {
+    color: var(--app-rail);
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}
+
+ion-segment {
+  --background: transparent;
+  border-bottom: 2px solid var(--app-rail-line);
+  border-radius: 0;
+}
+
+ion-segment-button {
+  --color: var(--app-rail);
+  --color-checked: var(--app-ink);
+  --indicator-color: var(--app-stamp-rose);
+  --indicator-height: 3px;
+  font-family: var(--app-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  min-height: 44px;
+}
+
+.login-form {
+  margin-top: 24px;
+
+  ion-item {
+    --background: transparent;
+    --border-color: var(--app-rail-line);
+    --padding-start: 0;
+
+    ion-label {
+      font-family: var(--app-font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--app-rail);
+    }
+  }
+}
+
+.error-message {
+  margin: 8px 4px 0;
+  font-size: 0.9rem;
+}
+
+ion-button[type='submit'] {
+  --border-radius: 4px;
+  --box-shadow: none;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-family: var(--app-font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

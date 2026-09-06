@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
-import { Geolocation } from '@capacitor/geolocation';
 import { TodoLocation } from '../schemas/todo.schema';
+import { GEOLOCATION_PLUGIN } from './capacitor-plugins';
 
 @Injectable({ providedIn: 'root' })
 export class LocationService {
+  private readonly geolocation = inject(GEOLOCATION_PLUGIN);
+
   /**
    * Pide la posición GPS actual. En native pide permiso explícitamente antes;
    * en web `requestPermissions` no existe (lo maneja el propio navegador al
@@ -19,7 +21,7 @@ export class LocationService {
     }
 
     try {
-      const position = await Geolocation.getCurrentPosition({
+      const position = await this.geolocation.getCurrentPosition({
         enableHighAccuracy: true,
         timeout: 10000,
       });
@@ -30,14 +32,14 @@ export class LocationService {
   }
 
   private async ensurePermission(): Promise<boolean> {
-    const status = await Geolocation.checkPermissions();
+    const status = await this.geolocation.checkPermissions();
     if (status.location === 'granted') {
       return true;
     }
     if (status.location === 'denied') {
       return false;
     }
-    const requested = await Geolocation.requestPermissions();
+    const requested = await this.geolocation.requestPermissions();
     return requested.location === 'granted';
   }
 }

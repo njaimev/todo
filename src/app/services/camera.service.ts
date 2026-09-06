@@ -1,9 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
-import { Camera, CameraDirection, CameraErrorCode } from '@capacitor/camera';
+import { CameraDirection, CameraErrorCode } from '@capacitor/camera';
+import { CAMERA_PLUGIN } from './capacitor-plugins';
 
 @Injectable({ providedIn: 'root' })
 export class CameraService {
+  private readonly camera = inject(CAMERA_PLUGIN);
+
   /**
    * Abre la cámara y devuelve la foto como data URL (comprimida, para no
    * inflar Capacitor Preferences). En native pide permiso explícitamente;
@@ -19,7 +22,7 @@ export class CameraService {
     }
 
     try {
-      const photo = await Camera.takePhoto({
+      const photo = await this.camera.takePhoto({
         quality: 60,
         targetWidth: 640,
         correctOrientation: true,
@@ -44,14 +47,14 @@ export class CameraService {
   }
 
   private async ensurePermission(): Promise<boolean> {
-    const status = await Camera.checkPermissions();
+    const status = await this.camera.checkPermissions();
     if (status.camera === 'granted' || status.camera === 'limited') {
       return true;
     }
     if (status.camera === 'denied') {
       return false;
     }
-    const requested = await Camera.requestPermissions({ permissions: ['camera'] });
+    const requested = await this.camera.requestPermissions({ permissions: ['camera'] });
     return requested.camera === 'granted' || requested.camera === 'limited';
   }
 

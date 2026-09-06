@@ -65,6 +65,12 @@ yarn-error.log
 testem.log
 /typings
 
+# E2E (Appium / WebdriverIO)
+/e2e/.wdio
+/e2e/drivers
+/.appium
+*.apk
+
 # System files
 .DS_Store
 Thumbs.db
